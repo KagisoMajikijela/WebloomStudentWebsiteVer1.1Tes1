@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | VB.NET Tutorials</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    .lesson-container {
+      background: white;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgb(0 0 0 / 0.1);
+    }
+    .video-wrapper video {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body onload="checkAuth(); loadVideos();">
+  <header>
+    <div class="logo">
+      <i class="fas fa-code"></i>
+      <h1>VB.NET Tutorials</h1>
+    </div>
+    <nav class="navbar">
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#fl"><i class="fas fa-book"></i> Lessons</a></li>
+        <li><a href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="user-info">
+    <i class="fas fa-user-circle"></i>
+    <span id="username-display"></span>
+  </div>
+
+  <main class="container">
+    <section id="video-container">
+      <!-- Videos loaded here by JS -->
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Our Office:</h4>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d895.2311219060482!2d28.289281259007243!3d-26.16658862278877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95161869a76231%3A0xb7e71cf4ba651bd0!2s23%20Reitz%20Rd%2C%20Farrarmere%2C%20Benoni%2C%201501!5e0!3m2!1sen!2sza!4v1747935283165!5m2!1sen!2sza"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Us:</h4>
+        <p><i class="fas fa-envelope"></i> email@example.com</p>
+        <p><i class="fas fa-phone"></i> +123 456 7890</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <h6>Student Devs @2025. All Rights Reserved</h6>
+    </div>
+  </footer>
+
+  <script>
+    // Auth check code (adjust based on your previous auth logic)
+    function checkAuth() {
+      const userDiv = document.getElementById("username-display");
+      const loggedInUser = localStorage.getItem("loggedInUser");
+
+      if (loggedInUser) {
+        userDiv.textContent = loggedInUser;
+      } else {
+        window.location.href = "index.html"; // Redirect if not logged in
+      }
+    }
+
+    // Logout function (adjust to your app.js if needed)
+    function logoutUser() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+
+    // Hamburger menu functionality
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("nav-menu");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-menu a").forEach((link) => {
+      link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+      });
+    });
+
+    // Load videos from localStorage and show on dashboard
+    function loadVideos() {
+      const container = document.getElementById("video-container");
+      container.innerHTML = "";
+
+      let videos = JSON.parse(localStorage.getItem("videos")) || [];
+
+      videos.forEach((videoURL) => {
+        const videoDiv = document.createElement("div");
+        videoDiv.classList.add("lesson-container");
+
+        videoDiv.innerHTML = `
+          <div class="video-wrapper">
+            <video src="${videoURL}" controls controlsList="nodownload" oncontextmenu="return false;" width="600"></video>
+          </div>
+          <p>Your lesson video description here.</p>
+        `;
+
+        container.appendChild(videoDiv);
+      });
+    }
+  </script>
+</body>
+</html>

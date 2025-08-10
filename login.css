@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Lexend', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  text-align: center;
+}
+
+.logo {
+  margin-bottom: 30px;
+}
+
+.logo i {
+  font-size: 50px;
+  color: #764ba2;
+  margin-bottom: 10px;
+}
+
+.logo h1 {
+  color: #333;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.login-form h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+.input-group .toggle-password {
+  left: auto;
+  right: 15px;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px 12px 40px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+input:focus {
+  border-color: #764ba2;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(118, 75, 162, 0.2);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #764ba2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #5d3a8a;
+  transform: translateY(-2px);
+}
+
+button i {
+  margin-right: 8px;
+}
+
+.account-help {
+  margin-top: 20px;
+  color: #666;
+}
+
+.account-help a {
+  color: #764ba2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.account-help a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .logo h1 {
+    font-size: 20px;
+  }
+  
+  .login-form h2 {
+    font-size: 20px;
+  }
+  
+  input, button {
+    padding: 10px 15px 10px 35px;
+    font-size: 14px;
+  }
+  
+  .input-group i {
+    font-size: 14px;
+  }
+}

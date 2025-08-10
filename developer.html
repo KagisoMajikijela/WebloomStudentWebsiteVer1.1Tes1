@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer Video Upload | VB.NET Tutorials</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f9;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    #videoFile {
+      display: block;
+      margin: 0 auto 20px auto;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 10px;
+      border: 2px solid #3498db;
+      color: #3498db;
+      background: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    #videoFile:hover {
+      background: #3498db;
+      color: white;
+    }
+    button {
+      display: block;
+      margin: 0 auto 30px auto;
+      padding: 12px 30px;
+      font-size: 16px;
+      color: white;
+      background-color: #3498db;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #videoList div.lesson-container {
+      background: white;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgb(0 0 0 / 0.1);
+      text-align: center;
+    }
+    #videoList video {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    #videoList button {
+      margin-top: 10px;
+      background-color: #e74c3c;
+      padding: 8px 20px;
+    }
+    #videoList button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Developer Video Upload</h1>
+  <input type="file" id="videoFile" accept="video/*" />
+  <button onclick="uploadVideo()">Upload Video</button>
+  <div id="videoList"></div>
+
+  <script>
+    function uploadVideo() {
+      const fileInput = document.getElementById("videoFile");
+      if (fileInput.files.length === 0) {
+        alert("Please select a video file first.");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const videoURL = URL.createObjectURL(file);
+
+      let videos = JSON.parse(localStorage.getItem("videos")) || [];
+      videos.push(videoURL);
+      localStorage.setItem("videos", JSON.stringify(videos));
+
+      fileInput.value = ""; // Reset input
+      loadVideos();
+    }
+
+    function removeVideo(index) {
+      let videos = JSON.parse(localStorage.getItem("videos")) || [];
+      videos.splice(index, 1);
+      localStorage.setItem("videos", JSON.stringify(videos));
+      loadVideos();
+    }
+
+    function loadVideos() {
+      const container = document.getElementById("videoList");
+      container.innerHTML = "";
+      let videos = JSON.parse(localStorage.getItem("videos")) || [];
+
+      videos.forEach((url, index) => {
+        const div = document.createElement("div");
+        div.classList.add("lesson-container");
+        div.innerHTML = `
+          <video src="${url}" controls width="300"></video><br />
+          <button onclick="removeVideo(${index})">Remove</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    loadVideos();
+  </script>
+</body>
+</html>

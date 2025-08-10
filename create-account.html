@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Account | VB.NET Tutorials</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <i class="fas fa-code"></i>
+      <h1>VB.NET Tutorials</h1>
+    </div>
+    <div class="login-form">
+      <h2>Create Account</h2>
+
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" placeholder="Email" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="surname" placeholder="Surname" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="phone" placeholder="Phone Number" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Password" required />
+        <i class="fas fa-eye toggle-password" id="togglePasswordCreate"></i>
+      </div>
+
+      <button onclick="createAccount()">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+
+      <p id="msg" style="color:red; margin-top: 10px;"></p>
+
+      <p class="account-help">
+        <a href="index.html">Back to Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Toggle password visibility for create account page
+    const togglePasswordCreate = document.getElementById("togglePasswordCreate");
+    const passwordInputCreate = document.getElementById("password");
+
+    togglePasswordCreate.addEventListener("click", function () {
+      if (passwordInputCreate.type === "password") {
+        passwordInputCreate.type = "text";
+        this.classList.remove("fa-eye");
+        this.classList.add("fa-eye-slash");
+      } else {
+        passwordInputCreate.type = "password";
+        this.classList.remove("fa-eye-slash");
+        this.classList.add("fa-eye");
+      }
+    });
+  </script>
+
+  <script src="users.js"></script>
+  <script>
+    function isValidSouthAfricanPhone(phone) {
+      // SA phone number pattern: starts with 0 or +27, then digits, spaces optional
+      const saPhoneRegex = /^(?:\+27|0)(\d{2})\s?\d{3}\s?\d{4}$/;
+      return saPhoneRegex.test(phone);
+    }
+
+    function createAccount() {
+      const email = document.getElementById('email').value.trim();
+      const surname = document.getElementById('surname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const msg = document.getElementById('msg');
+
+      if (!email || !surname || !phone || !password) {
+        msg.style.color = 'red';
+        msg.textContent = 'Please fill in all fields.';
+        return;
+      }
+
+      if (!isValidSouthAfricanPhone(phone)) {
+        msg.style.color = 'red';
+        msg.textContent = 'Please enter a valid South African phone number.';
+        return;
+      }
+
+      // Check if email or phone already exists
+      const exists = users.some(u => u.email.toLowerCase() === email.toLowerCase() || u.phone === phone);
+      if (exists) {
+        msg.style.color = 'red';
+        msg.textContent = 'Email or phone number already registered.';
+        return;
+      }
+
+      // Add new user
+      users.push({ email, surname, phone, password });
+      msg.style.color = 'green';
+      msg.textContent = 'Account created successfully! Redirecting to login...';
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
